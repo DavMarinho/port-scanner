@@ -1,0 +1,73 @@
+"""Mapeamento de portas comuns para nomes de serviços."""
+
+COMMON_SERVICES = {
+    20: "FTP-Data",
+    21: "FTP",
+    22: "SSH",
+    23: "Telnet",
+    25: "SMTP",
+    53: "DNS",
+    67: "DHCP-Server",
+    68: "DHCP-Client",
+    69: "TFTP",
+    80: "HTTP",
+    110: "POP3",
+    119: "NNTP",
+    123: "NTP",
+    135: "MS-RPC",
+    137: "NetBIOS-NS",
+    138: "NetBIOS-DGM",
+    139: "NetBIOS-SSN",
+    143: "IMAP",
+    161: "SNMP",
+    194: "IRC",
+    389: "LDAP",
+    443: "HTTPS",
+    445: "SMB",
+    465: "SMTPS",
+    514: "Syslog",
+    587: "SMTP-Submission",
+    636: "LDAPS",
+    993: "IMAPS",
+    995: "POP3S",
+    1080: "SOCKS",
+    1194: "OpenVPN",
+    1433: "MSSQL",
+    1521: "Oracle-DB",
+    2049: "NFS",
+    2375: "Docker",
+    2376: "Docker-TLS",
+    3000: "Dev-Server",
+    3306: "MySQL",
+    3389: "RDP",
+    5000: "Flask/UPnP",
+    5432: "PostgreSQL",
+    5900: "VNC",
+    5984: "CouchDB",
+    6379: "Redis",
+    6660: "IRC",
+    8000: "HTTP-Alt",
+    8080: "HTTP-Proxy",
+    8443: "HTTPS-Alt",
+    8888: "HTTP-Alt",
+    9000: "PHP-FPM",
+    9200: "Elasticsearch",
+    9418: "Git",
+    11211: "Memcached",
+    27017: "MongoDB",
+    27018: "MongoDB-Shard",
+}
+
+def get_service_name(port: int) -> str:
+    """Retorna o nome do serviço de uma porta, ou 'Desconhecido'."""
+    return COMMON_SERVICES.get(port, "Desconhecido")
+
+
+# portas mais comuns para escanear rapidamente (top 50)
+TOP_PORTS = [
+    21, 22, 23, 25, 53, 80, 110, 111, 135, 139,
+    143, 443, 445, 465, 587, 993, 995, 1080, 1194, 1433,
+    1521, 2049, 2375, 3000, 3306, 3389, 5000, 5432, 5900, 5984,
+    6379, 8000, 8080, 8443, 8888, 9000, 9200, 9418, 11211, 27017,
+    20, 67, 69, 119, 123, 161, 389, 514, 636, 5060,
+]
